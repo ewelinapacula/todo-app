@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ToDo </title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>ToDo</h1>
+    <p class="subtitle">Dodawaj, oznaczaj i usuwaj zadania. Stan zapisuje się w Twojej przeglądarce.</p>
+  </header>
+
+  <main class="container">
+    <!-- Formularz dodawania -->
+    <form id="todo-form" autocomplete="off" aria-label="Dodaj nowe zadanie">
+      <label class="sr-only" for="todo-input">Treść zadania</label>
+      <input id="todo-input" name="task" type="text" placeholder="Co masz do zrobienia?" maxlength="200" required />
+      <button type="submit" class="btn-primary" aria-label="Dodaj zadanie">Dodaj</button>
+    </form>
+
+    <!-- Pasek narzędzi -->
+    <div class="toolbar" role="region" aria-label="Filtry i sortowanie">
+      <div class="filters" role="group" aria-label="Filtr zadań">
+        <button class="chip is-active" data-filter="all">Wszystkie</button>
+        <button class="chip" data-filter="active">Aktywne</button>
+        <button class="chip" data-filter="completed">Ukończone</button>
+      </div>
+
+      <div class="sort">
+        <label for="sort-select">Sortuj:</label>
+        <select id="sort-select" aria-label="Sortowanie">
+          <option value="default">Domyślnie (najstarsze →)</option>
+          <option value="activeFirst">Aktywne najpierw</option>
+          <option value="newest">Najnowsze najpierw</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Lista zadań -->
+    <ul id="todo-list" class="todo-list" role="list" aria-live="polite"></ul>
+
+    <!-- Stopka z licznikiem -->
+    <footer class="footer">
+      <p id="counter" aria-live="polite">0 zadań • 0 ukończonych</p>
+      <button id="clear-completed" class="btn-ghost" type="button">Usuń ukończone</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
